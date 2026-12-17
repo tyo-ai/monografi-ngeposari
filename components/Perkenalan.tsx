@@ -9,42 +9,38 @@ export default function Perkenalan() {
       id="perkenalan"
       number="00"
       title="Perkenalan"
-      subtitle="Pengantar Monografi"
+      subtitle="Profil Padukuhan Kangkung A"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Kolom Kiri: Teks Naskah Asli Monografi */}
+        {/* Kolom Kiri: Teks Naskah Monografi Padukuhan Kangkung A */}
         <div className="lg:col-span-7 space-y-5">
           <p className="text-base md:text-lg leading-relaxed text-slate-700">
             <span className="float-left font-display text-[4.2rem] leading-[0.82] text-[#A9492A] pr-3 mr-1 select-none font-bold">
-              K
+              P
             </span>
-            alurahan Ngeposari berdiri di ujung barat Kapanewon Semanu, pada
-            ketinggian delapan ratus meter di atas permukaan laut. Tanahnya
-            berkapur, airnya tersimpan jauh di bawah, dan hujan hanya datang
-            beberapa bulan dalam setahun. Sejak 1946, sembilan belas padukuhan
-            tumbuh di atas medan ini dengan cara yang sama: menanam apa yang bisa
-            tumbuh, membuat apa yang bisa dijual, dan merawat mata air yang tak
-            pernah kering.
+            adukuhan Kangkung A merupakan salah satu padukuhan di Kalurahan
+            Ngeposari, Kapanewon Semanu, Kabupaten Gunungkidul, Daerah Istimewa
+            Yogyakarta (Kode Pos 55893). Membentang seluas 16,75 km² (1.675
+            hektare) di kawasan perbukitan karst Semanu, wilayah ini dilalui
+            langsung oleh
+            jalur strategis Jl. Nasional III (Jl. Wonosari–Semanu) dengan titik
+            pusat aktivitas warga di Balai Padukuhan Kangkung A (Plus Code:
+            2M29+X8F).
           </p>
 
           <p className="text-base md:text-lg leading-relaxed text-slate-700">
-            Di Padukuhan Kalangbangi Lor, hampir setiap rumah punya tungku dan
-            loyang yang sama. Bakpia dibuat pagi, dijual siang, dan resepnya
-            diwariskan tanpa catatan. Di Mojo, warga memahat batu alam; di tempat
-            lain, bambu dianyam menjadi keranjang dan tampah. Pendapatan dari
-            tanah dan dari tangan berjalan berdampingan — sebuah ekonomi yang
-            tidak pernah sepenuhnya bergantung pada satu musim.
+            Kehidupan masyarakat Padukuhan Kangkung A bertumpu pada perpaduan
+            sektor agraris lahan tadah hujan, kerajinan anyaman tradisional,
+            serta usaha perdagangan di sepanjang koridor Jl. Wonosari–Semanu.
+            Letaknya yang terhubung dengan padukuhan sekitar seperti Kangkung B,
+            Ngepos, dan Keblak menjadikan wilayah ini salah satu simpul kegiatan
+            warga di bagian tengah Kalurahan Ngeposari.
           </p>
 
           <blockquote className="border-l-4 border-[#1b3d2b] pl-5 my-4 font-display italic text-lg md:text-xl text-[#1b3d2b] bg-emerald-50/70 py-3.5 pr-4 leading-relaxed">
-            &ldquo;Dua gelar dalam satu tahun — Kalurahan Budaya dan Kampung
-            Siaga Bencana — keduanya berbicara tentang hal yang sama: wilayah
-            yang tahu betul di mana ia berdiri.&rdquo;
+            &ldquo;Padukuhan Kangkung A, Kalurahan Ngeposari, Kapanewon Semanu,
+            Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55893.&rdquo;
           </blockquote>
-
-          <div className="pt-3 border-t border-slate-200 font-mono text-xs uppercase tracking-wider text-slate-400">
-            Ngeposari · Semanu · Gunungkidul
-          </div>
         </div>
 
         {/* Kolom Kanan: Pelat Foto Gerbang Padukuhan & Ringkasan Identitas */}
@@ -55,26 +51,30 @@ export default function Perkenalan() {
             alt="Gapura gerbang masuk Padukuhan Kangkung A Kalurahan Ngeposari"
             plate="Pl. 00"
             captionTitle="Gapura Padukuhan Kangkung A"
-            captionRight="Wilayah VI · 60,78 Ha"
+            captionRight="16,75 km² (1.675 Ha) · 55893"
             maxHeight="max-h-[360px]"
           />
 
           {/* Identitas Monografi */}
           <div className="p-4 bg-slate-50 border border-slate-200 text-xs font-mono space-y-2">
             <span className="font-bold text-[#1b3d2b] uppercase tracking-wider block border-b border-slate-200 pb-1.5">
-              Identitas Monografi
+              Identitas Wilayah
             </span>
             <div className="flex justify-between text-slate-600">
-              <span>Status Wilayah:</span>
-              <span className="font-bold text-emerald-800">Kalurahan Budaya DIY</span>
+              <span>Padukuhan:</span>
+              <span className="font-bold text-emerald-800">Kangkung A</span>
             </div>
             <div className="flex justify-between text-slate-600">
-              <span>Kesiapsiagaan:</span>
-              <span className="font-bold text-amber-800">Kampung Siaga Bencana</span>
+              <span>Kalurahan / Kapanewon:</span>
+              <span className="font-bold text-slate-800">Ngeposari / Semanu</span>
             </div>
             <div className="flex justify-between text-slate-600">
-              <span>Tahun Pembentukan:</span>
-              <span className="font-bold text-slate-800 tabular">1946</span>
+              <span>Titik Pusat:</span>
+              <span className="font-bold text-amber-800">Balai Padukuhan (2M29+X8F)</span>
+            </div>
+            <div className="flex justify-between text-slate-600">
+              <span>Kode Pos:</span>
+              <span className="font-bold text-slate-800 tabular">55893</span>
             </div>
           </div>
         </div>

@@ -6,23 +6,30 @@ import { useLightbox, GALLERY_PHOTOS } from "./LightboxContext";
 
 export { GALLERY_PHOTOS };
 
-export default function HeaderPortal() {
+export default function HeaderPortal({
+  isSidebarOpen = false,
+}: {
+  isSidebarOpen?: boolean;
+}) {
   const { openLightbox } = useLightbox();
 
   return (
     <header className="w-full bg-[#1b3d2b] text-white">
       {/* 1. Baris Kategori & Layanan Paling Atas */}
-      <div className="bg-[#142e20] text-xs py-2 px-4 border-b border-white/10">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 font-mono">
+      <div
+        className={`bg-[#142e20] min-h-14 flex items-center text-xs py-2 px-4 border-b border-white/10 transition-all duration-300 ${!isSidebarOpen ? "pl-16" : "pl-16 lg:pl-4"
+          }`}
+      >
+        <div className="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 font-mono">
           <div className="flex items-center gap-4 text-emerald-200">
-            <span>Situs Resmi Kalurahan</span>
+            <span>Padukuhan Kangkung A</span>
             <span>·</span>
-            <span>Kode Wilayah: 34.03.02.2004</span>
+            <span>Kode Pos: 55893</span>
           </div>
           <div className="flex items-center gap-3 text-emerald-200">
-            <span>Kalurahan Budaya DIY</span>
+            <span>Kalurahan Ngeposari</span>
             <span>·</span>
-            <span>Kampung Siaga Bencana</span>
+            <span>Kapanewon Semanu</span>
           </div>
         </div>
       </div>
@@ -41,13 +48,13 @@ export default function HeaderPortal() {
 
           <div>
             <span className="text-xs md:text-sm font-mono tracking-widest text-emerald-300 uppercase block mb-1">
-              Pemerintah Kalurahan
+              Monografi Wilayah · Kalurahan Ngeposari
             </span>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-sm">
-              Kalurahan Ngeposari
+              Padukuhan Kangkung A
             </h1>
             <p className="mt-2 text-sm sm:text-base md:text-lg text-emerald-100 max-w-2xl mx-auto">
-              Kapanewon Semanu, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta
+              Kalurahan Ngeposari, Kapanewon Semanu, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55893
             </p>
           </div>
 
@@ -81,14 +88,13 @@ export default function HeaderPortal() {
         </div>
 
         {/* Running Info Ticker / Marquee Bar */}
-        <div className="relative z-10 max-w-7xl mx-auto mt-6 bg-white/15 backdrop-blur-xs border-y border-white/20 py-2 px-4 text-xs font-mono text-emerald-100 flex items-center gap-3 rounded-lg">
+        <div className="relative z-10 max-w-7xl mx-auto mt-6 bg-white/15 backdrop-blur-xs border-y border-white/20 py-2 px-4 text-xs font-mono text-emerald-100 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 rounded-lg">
           <span className="bg-[#a9492a] text-white px-2 py-0.5 font-bold shrink-0 uppercase tracking-wider text-[10px] rounded-sm">
             Warta Data
           </span>
-          <div className="overflow-hidden whitespace-nowrap">
-            <span className="inline-block animate-none">
-              Monografi Resmi · 19 Padukuhan · 31 Pamong · Elevasi ± 800 mdpl ·
-              Titik Koordinat: 7.99° LS, 110.67° BT · Tahun Berdiri: 1946
+          <div className="min-w-0 flex-1 leading-relaxed">
+            <span>
+              Padukuhan Kangkung A (1 RW · 3 RT · ± 432 Jiwa · 144 KK) · Kalurahan Ngeposari · Jl. Nasional III (Jl. Wonosari–Semanu) · Balai Padukuhan (2M29+X8F) · Koordinat: 8°0&apos;3&quot;S 110°40&apos;6&quot;E (-8.0008, 110.6683)
             </span>
           </div>
         </div>

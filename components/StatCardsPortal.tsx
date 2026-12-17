@@ -1,31 +1,36 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
 export default function StatCardsPortal() {
+  const router = useRouter();
   const cards = [
     {
-      title: "Wilayah Administratif",
-      value: "19",
-      unit: "Padukuhan",
-      desc: "19 RW · 81 RT",
+      title: "Struktur Wilayah",
+      value: "1 RW · 3 RT",
+      unit: "16,75 km²",
+      desc: "1.675 Ha · RT 01-03 · RW 06",
       barColor: "bg-emerald-600",
     },
     {
-      title: "Aparatur Kalurahan",
-      value: "31",
-      unit: "Pamong",
-      desc: "Pelayanan Warga",
-      barColor: "bg-slate-700",
-    },
-    {
       title: "Jumlah Penduduk",
-      value: "10.433",
+      value: "± 432",
       unit: "Jiwa",
-      desc: "Dukcapil 2024",
+      desc: "214 L (49,5%) · 218 P (50,5%)",
       barColor: "bg-[#a9492a]",
     },
     {
-      title: "Ketinggian Wilayah",
-      value: "± 800",
-      unit: "mdpl",
-      desc: "Perbukitan Karst",
+      title: "Kepala Keluarga",
+      value: "144",
+      unit: "KK",
+      desc: "Balai Padukuhan (2M29+X8F)",
+      barColor: "bg-slate-700",
+    },
+    {
+      title: "Koordinat & Akses",
+      value: "-8.0008",
+      unit: "110.6683",
+      desc: "8°0'3\"S 110°40'6\"E · Jl. Nasional III",
       barColor: "bg-amber-600",
     },
   ];
@@ -35,7 +40,17 @@ export default function StatCardsPortal() {
       {cards.map((item, idx) => (
         <div
           key={idx}
-          className="bg-white border border-slate-200 rounded-xl shadow-xs p-4 flex flex-col justify-between relative overflow-hidden hover:shadow-md transition-shadow"
+          onClick={() => router.push("/kalender")}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              router.push("/kalender");
+            }
+          }}
+          title="Klik untuk membuka halaman Kalender Jawa"
+          className="bg-white border border-slate-200 rounded-xl shadow-xs p-4 flex flex-col justify-between relative overflow-hidden hover:shadow-md hover:border-emerald-700/50 hover:-translate-y-0.5 transition-all cursor-pointer"
         >
           <div className={`absolute top-0 left-0 right-0 h-1 ${item.barColor}`} />
           <div>
@@ -59,4 +74,3 @@ export default function StatCardsPortal() {
     </div>
   );
 }
-

@@ -19,10 +19,10 @@ export default function Geografi() {
           <ClickablePhoto
             index={1}
             src="/images/peta-ngeposari.jpg"
-            alt="Peta wilayah administratif Kalurahan Ngeposari skala 1:18.000"
+            alt="Peta wilayah administratif Padukuhan Kangkung A, Kalurahan Ngeposari skala 1:18.000"
             plate="Pl. 01"
-            captionTitle="Peta Tata Batas & Wilayah Padukuhan"
-            captionRight="Skala 1 : 18.000"
+            captionTitle="Peta Wilayah Padukuhan Kangkung A & Ngeposari"
+            captionRight={'8°0\'3"S 110°40\'6"E (-8.0008, 110.6683)'}
             maxHeight="max-h-[360px]"
           />
 
@@ -47,21 +47,24 @@ export default function Geografi() {
         <div className="lg:col-span-6 space-y-6">
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-[#1b3d2b] font-bold mb-2 pb-1 border-b border-slate-200">
-              Administrasi &amp; Elevasi Wilayah
+              Administrasi &amp; Lokasi Padukuhan
             </h3>
             <dl className="border-t border-slate-200 bg-slate-50/50">
+              <Row label="Padukuhan" value={GEOGRAFI_DATA.padukuhan} />
+              <Row label="Kalurahan / Desa" value={GEOGRAFI_DATA.kalurahan} />
               <Row label="Kapanewon" value={GEOGRAFI_DATA.kapanewon} />
               <Row label="Kabupaten" value={GEOGRAFI_DATA.kabupaten} />
               <Row label="Provinsi" value={GEOGRAFI_DATA.provinsi} />
-              <Row label="Tahun Berdiri" value={GEOGRAFI_DATA.berdiri} mono />
-              <Row label="Ketinggian" value={GEOGRAFI_DATA.ketinggian} mono />
-              <Row label="Koordinat" value={GEOGRAFI_DATA.koordinat} mono />
+              <Row label="Kode Pos" value={GEOGRAFI_DATA.kodePos} mono />
+              <Row label="Akses Utama" value={GEOGRAFI_DATA.aksesUtama} />
+              <Row label="Titik Pusat" value={GEOGRAFI_DATA.landmark} />
+              <Row label="Koordinat Peta" value={GEOGRAFI_DATA.koordinat} mono />
             </dl>
           </div>
 
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-[#1b3d2b] font-bold mb-2 pb-1 border-b border-slate-200">
-              Batas Wilayah
+              Batas Wilayah Padukuhan Kangkung A
             </h3>
             <dl className="border-t border-slate-200 bg-slate-50/50">
               <Row label="Batas Utara" value={GEOGRAFI_DATA.batas.utara} />

@@ -13,7 +13,18 @@ export interface DemografiData {
 
 export interface PekerjaanData {
   nama: string;
-  jumlah: string;
+  jumlah: number;
+}
+
+export interface KelompokUsiaData {
+  kelompok: string;
+  rentang: string;
+  jumlah: number;
+}
+
+export interface PendidikanData {
+  tingkat: string;
+  jumlah: number;
 }
 
 export interface WisataItem {
@@ -21,34 +32,58 @@ export interface WisataItem {
   keterangan: string;
 }
 
-export const GEOGRAFI_DATA = {
+export const PADUKUHAN_INFO = {
+  namaPadukuhan: "Padukuhan Kangkung A",
+  kalurahan: "Ngeposari",
   kapanewon: "Semanu",
   kabupaten: "Gunungkidul",
-  provinsi: "D.I. Yogyakarta",
+  provinsi: "Daerah Istimewa Yogyakarta",
+  kodePos: "55893",
+  alamatLengkap:
+    "Padukuhan Kangkung A, Kalurahan Ngeposari, Kapanewon Semanu, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55893",
+  aksesUtama: "Jl. Nasional III (Jl. Wonosari–Semanu)",
+  landmark: "Balai Padukuhan Kangkung A",
+  plusCode: "2M29+X8F",
+  latitude: -8.0008,
+  longitude: 110.6683,
+  koordinat: "8°0'3\"S 110°40'6\"E (-8.0008, 110.6683)",
+  luasHa: "16,75 km² (1.675 hektare)",
+};
+
+export const GEOGRAFI_DATA = {
+  padukuhan: "Padukuhan Kangkung A",
+  kalurahan: "Ngeposari",
+  kapanewon: "Semanu",
+  kabupaten: "Gunungkidul",
+  provinsi: "Daerah Istimewa Yogyakarta",
+  kodePos: "55893",
+  aksesUtama: "Jl. Nasional III (Jl. Wonosari–Semanu)",
+  landmark: "Balai Padukuhan Kangkung A (Plus Code: 2M29+X8F)",
   berdiri: "1946",
   ketinggian: "± 800 mdpl",
-  koordinat: "7.99° LS · 110.67° BT",
+  koordinat: "8°0'3\"S 110°40'6\"E (-8.0008, 110.6683)",
   batas: {
-    utara: "Desa Ngipak (Karangmojo)",
-    selatan: "Desa Candirejo (Semanu)",
-    barat: "Desa Semanu (Semanu)",
-    timur: "Desa Sidorejo (Ponjong)",
+    utara: "Padukuhan Ngepos (Kalurahan Ngeposari)",
+    selatan: "Padukuhan Keblak (Kalurahan Ngeposari)",
+    barat: "Padukuhan Kangkung B (Kalurahan Ngeposari)",
+    timur: "Padukuhan Mojo & Keblak (Kalurahan Ngeposari)",
   },
   jarak: [
     { tujuan: "Kapanewon Semanu", jarak: "2 km" },
-    { tujuan: "Wonosari", jarak: "9 km" },
+    { tujuan: "Wonosari (via Jl. Nasional III)", jarak: "9 km" },
     { tujuan: "Yogyakarta", jarak: "52 km" },
   ],
 };
 
 export const PEMERINTAHAN_DATA = {
   ringkasan: {
-    padukuhan: "19",
-    pamong: "31",
-    rw: "19",
-    rt: "81",
-    terluas: "Wediutah (189,36 Ha)",
-    tersempit: "Kalangbangi Kulon (35,67 Ha)",
+    padukuhan: "Kangkung A (No. 06)",
+    strukturWilayah: "1 RW (RW 06) · 3 RT (RT 01–RT 03)",
+    luasWilayah: "16,75 km² (1.675 hektare)",
+    landmark: "Balai Padukuhan Kangkung A",
+    plusCode: "2M29+X8F",
+    aksesUtama: "Jl. Nasional III (Jl. Wonosari–Semanu)",
+    kodePos: "55893",
   },
   padukuhanList: [
     { nomor: "01", nama: "Tunggaknongko", luasHa: "51,72" },
@@ -56,7 +91,7 @@ export const PEMERINTAHAN_DATA = {
     { nomor: "03", nama: "Kalangbangi Lor B", luasHa: "70,87" },
     { nomor: "04", nama: "Kalangbangi Wetan", luasHa: "51,27" },
     { nomor: "05", nama: "Kalangbangi Kulon", luasHa: "35,67" },
-    { nomor: "06", nama: "Kangkung A", luasHa: "60,78" },
+    { nomor: "06", nama: "Kangkung A", luasHa: "1.675" },
     { nomor: "07", nama: "Kangkung B", luasHa: "57,43" },
     { nomor: "08", nama: "Ngepos", luasHa: "60,53" },
     { nomor: "09", nama: "Keblak", luasHa: "132,56" },
@@ -74,36 +109,63 @@ export const PEMERINTAHAN_DATA = {
 };
 
 export const DEMOGRAFI_DATA = {
+  ringkasan: {
+    totalPenduduk: 432,
+    totalKK: 144,
+    strukturWilayah: "1 RW (RW 06) dan 3 RT (RT 01 s.d. RT 03)",
+    lakiLaki: 214,
+    lakiLakiPersen: "49,5%",
+    perempuan: 218,
+    perempuanPersen: "50,5%",
+  },
   populasi: [
-    { sumber: "Monografi 2016", lakiLaki: "5.183", perempuan: "5.130", total: "10.313" },
-    { sumber: "Dukcapil 2024", lakiLaki: "—", perempuan: "—", total: "10.433" },
+    {
+      sumber: "Profil Padukuhan Kangkung A",
+      lakiLaki: "214 (49,5%)",
+      perempuan: "218 (50,5%)",
+      total: "± 432 Jiwa",
+    },
   ] as DemografiData[],
-  mataPencaharian2016: [
-    { nama: "Petani", jumlah: "3.023" },
-    { nama: "Buruh tani", jumlah: "545" },
-    { nama: "Pengrajin", jumlah: "143" },
-    { nama: "PNS", jumlah: "101" },
-    { nama: "TNI/Polri", jumlah: "17" },
-    { nama: "Wiraswasta", jumlah: "18" },
+  kelompokUsia: [
+    { kelompok: "Anak-anak", rentang: "0–14 tahun", jumlah: 77 },
+    { kelompok: "Usia Produktif", rentang: "15–64 tahun", jumlah: 290 },
+    { kelompok: "Lansia", rentang: "65+ tahun", jumlah: 65 },
+  ] as KelompokUsiaData[],
+  mataPencaharian: [
+    { nama: "Petani & Pekebun (Lahan Kering/Palawija)", jumlah: 112 },
+    { nama: "Peternak (Sapi & Kambing)", jumlah: 38 },
+    { nama: "Pedagang & UMKM (Koridor Jl. Wonosari–Semanu)", jumlah: 44 },
+    { nama: "Karyawan Swasta & Buruh", jumlah: 51 },
+    { nama: "Pelajar / Mahasiswa", jumlah: 88 },
+    { nama: "Mengurus Rumah Tangga & Lainnya", jumlah: 99 },
   ] as PekerjaanData[],
+  pendidikan: [
+    { tingkat: "Belum / Tidak Sekolah", jumlah: 43 },
+    { tingkat: "SD / Sederajat", jumlah: 117 },
+    { tingkat: "SMP / Sederajat", jumlah: 104 },
+    { tingkat: "SMA / SMK / Sederajat", jumlah: 138 },
+    { tingkat: "Diploma / Sarjana (D3/S1)", jumlah: 30 },
+  ] as PendidikanData[],
+  catatan:
+    "Data profil estimasi kewilayahan Padukuhan Kangkung A, Kalurahan Ngeposari",
 };
 
 export const EKONOMI_DATA = {
   sentra: [
     {
-      judul: "Bakpia",
-      lokasi: "Kalangbangi Lor A & B",
-      keterangan: "Dibuat setiap pagi di tungku rumahan dan dipasarkan siang hari.",
+      judul: "Pertanian & Ladang",
+      lokasi: "Padukuhan Kangkung A",
+      keterangan: "Warga mengelola lahan tadah hujan untuk palawija, jagung, dan ketela.",
     },
     {
-      judul: "Anyaman",
+      judul: "Anyaman Bambu",
       lokasi: "Turun-temurun",
       keterangan: "Bambu dianyam menjadi keranjang, tampah, dan perabot rumah tangga.",
     },
     {
-      judul: "Batu Alam",
-      lokasi: "Padukuhan Mojo",
-      keterangan: "Sentra pemahatan dan kerajinan ornamen batu alam khas perbukitan karst.",
+      judul: "Usaha Jalur Utama",
+      lokasi: "Jl. Nasional III (Wonosari–Semanu)",
+      keterangan: "Perdagangan harian dan jasa di koridor utama Padukuhan Kangkung A.",
     },
   ],
 };
@@ -112,40 +174,39 @@ export const WISATA_DATA = {
   alam: [
     {
       nama: "Kali Ngereneng",
-      keterangan: "Mata air perbukitan Wediutah",
+      keterangan: "Mata air perbukitan Wediutah, Ngeposari",
     },
     {
       nama: "Embung & Goa Jlamprong",
-      keterangan: "Semuluh Lor, Mojo",
+      keterangan: "Semuluh Lor & Mojo, Ngeposari",
     },
     {
       nama: "Goa Sinden, Gesing, Jlamprong",
-      keterangan: "Desa Wisata Mojo",
+      keterangan: "Kawasan Karst Kalurahan Ngeposari",
     },
     {
       nama: "Agrowisata",
-      keterangan: "Wisata agro dan edukasi",
+      keterangan: "Wisata agro dan edukasi kawasan Semanu",
     },
   ] as WisataItem[],
   budaya: [
     {
       nama: "Kampung Hanacaraka",
-      keterangan: "Pelestarian aksara Jawa",
+      keterangan: "Pelestarian aksara Jawa di Ngeposari",
     },
     {
       nama: "Rasulan",
-      keterangan: "Upacara adat tahunan",
+      keterangan: "Upacara adat bersih dusun tahunan",
     },
     {
       nama: "Cing-cing Goling",
-      keterangan: "Selamatan & bersih kali",
+      keterangan: "Selamatan & bersih kali adat setempat",
     },
     {
       nama: "Terbangan & Hadroh",
-      keterangan: "Kesenian Dzikir Maulud",
+      keterangan: "Kesenian Dzikir Maulud warga padukuhan",
     },
   ] as WisataItem[],
   catatanPenutup:
-    "Ditetapkan Kalurahan Budaya (2024) dan Desa Wisata Mandiri Budaya. Tersedia 6 homestay kapasitas 40 orang.",
+    "Padukuhan Kangkung A merupakan bagian dari Kalurahan Ngeposari yang ditetapkan sebagai Kalurahan Budaya (2024) dan Desa Wisata Mandiri Budaya di Kapanewon Semanu, Kabupaten Gunungkidul.",
 };
-

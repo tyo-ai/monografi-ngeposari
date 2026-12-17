@@ -57,7 +57,7 @@ export default function CapStempel({ className = "", size = 110 }: CapStempelPro
           letterSpacing="1.2"
         >
           <textPath href="#textPathTop" startOffset="50%" textAnchor="middle">
-            KALURAHAN NGEPOSARI
+            PADUKUHAN KANGKUNG A
           </textPath>
         </text>
 
@@ -75,7 +75,7 @@ export default function CapStempel({ className = "", size = 110 }: CapStempelPro
           letterSpacing="1.2"
         >
           <textPath href="#textPathBottom" startOffset="50%" textAnchor="middle">
-            SEMANU · GUNUNGKIDUL
+            NGEPOSARI · SEMANU
           </textPath>
         </text>
 

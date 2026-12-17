@@ -13,16 +13,17 @@ export default function FooterPortal() {
               </div>
               <div>
                 <h3 className="font-display text-lg text-white font-bold">
-                  Kalurahan Ngeposari
+                  Padukuhan Kangkung A
                 </h3>
                 <span className="font-mono text-[11px] text-emerald-400">
-                  Kapanewon Semanu
+                  Kalurahan Ngeposari · Semanu
                 </span>
               </div>
             </div>
             <p className="text-slate-400 leading-relaxed text-xs">
-              Situs resmi dokumen monografi dan arsip data wilayah Kalurahan
-              Ngeposari, Kabupaten Gunungkidul, D.I. Yogyakarta.
+              Dokumen monografi dan arsip data wilayah Padukuhan Kangkung A,
+              Kalurahan Ngeposari, Kapanewon Semanu, Kabupaten Gunungkidul,
+              Daerah Istimewa Yogyakarta 55893.
             </p>
           </div>
 
@@ -62,49 +63,43 @@ export default function FooterPortal() {
                   05 Ruang Alam &amp; Budaya
                 </a>
               </li>
+              <li>
+                <a href="/kalender" className="hover:text-emerald-300">
+                  06 Kalender Gregorian &amp; Jawa
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Kolom 3: Sumber Data Resmi */}
+          {/* Kolom 3: Akses & Landmark */}
           <div className="space-y-3 font-mono">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800/80 pb-2">
-              Sumber Data
+              Akses &amp; Landmark
             </h4>
             <div className="space-y-2 text-slate-400 text-xs">
-              <p>Buku Monografi Kalurahan (2016)</p>
-              <p>Data Kependudukan Dukcapil (2024)</p>
-              <p>SK Kalurahan Budaya DIY (2024)</p>
-              <p>Catatan Administrasi Semanu</p>
+              <p className="text-white">Balai Padukuhan Kangkung A</p>
+              <p>Plus Code: 2M29+X8F</p>
+              <p>Akses Utama: Jl. Nasional III</p>
+              <p>(Jl. Wonosari–Semanu)</p>
             </div>
           </div>
 
           {/* Kolom 4: Alamat & Wilayah */}
           <div className="space-y-3 font-mono">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800/80 pb-2">
-              Wilayah Administratif
+              Alamat Lengkap
             </h4>
             <div className="space-y-2 text-slate-400 text-xs leading-relaxed">
-              <p className="text-white">Kantor Kalurahan Ngeposari</p>
-              <p>Kapanewon Semanu, Kabupaten Gunungkidul</p>
-              <p>Daerah Istimewa Yogyakarta 55893</p>
-              <p className="text-emerald-400 pt-1">
-                Kode Kemendagri: 34.03.02.2004
+              <p className="text-white">Padukuhan Kangkung A</p>
+              <p>Kalurahan Ngeposari, Kapanewon Semanu</p>
+              <p>Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55893</p>
+              <p className="text-emerald-400 pt-1 tabular">
+                Koordinat: 8°0&apos;3&quot;S 110°40&apos;6&quot;E (-8.0008, 110.6683)
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Copyright Bar Bawah */}
-        <div className="mt-12 pt-6 border-t border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 font-mono text-[11px]">
-          <div>
-            &copy; 1946–2026 Kalurahan Ngeposari · Seluruh Data Terverifikasi
-          </div>
-          <div className="tabular">
-            Koordinat: 7.99° LS · 110.67° BT · Elevasi ± 800 mdpl
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

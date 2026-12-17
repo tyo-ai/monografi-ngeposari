@@ -14,53 +14,56 @@ export default function Pemerintahan() {
       id="pemerintahan"
       number="02"
       title="Pemerintahan"
-      subtitle="Struktur Pamong & Padukuhan"
+      subtitle="Administrasi Padukuhan Kangkung A"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Kolom Kiri: Foto Papan Nama Kalurahan & Struktur Pamong */}
+        {/* Kolom Kiri: Foto Papan Nama Kalurahan & Struktur Administrasi */}
         <div className="lg:col-span-5 space-y-6">
           <ClickablePhoto
             index={2}
             src="/images/kantor-kalurahan.jpg"
-            alt="Papan nama resmi Kantor Kalurahan Ngeposari beraksara Jawa"
+            alt="Papan nama resmi Kalurahan Ngeposari di Jl. Nasional III Wonosari–Semanu"
             plate="Pl. 02"
-            captionTitle="Papan Nama Resmi Kantor Kalurahan"
-            captionRight="Jl. Wonosari - Baran KM 09"
+            captionTitle="Kalurahan Ngeposari · Kangkung A"
+            captionRight="Jl. Nasional III"
             maxHeight="max-h-[340px]"
           />
 
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-[#1b3d2b] font-bold mb-2 pb-1 border-b border-slate-200">
-              Struktur Administratif
+              Struktur Administratif Padukuhan
             </h3>
             <dl className="border-t border-slate-200 bg-slate-50/50">
-              <Row label="Padukuhan" value={ringkasan.padukuhan} mono />
-              <Row label="Pamong" value={ringkasan.pamong} mono />
-              <Row label="Rukun Warga (RW)" value={ringkasan.rw} mono />
-              <Row label="Rukun Tetangga (RT)" value={ringkasan.rt} mono />
-              <Row label="Terluas" value={ringkasan.terluas} />
-              <Row label="Tersempit" value={ringkasan.tersempit} />
+              <Row label="Padukuhan" value={ringkasan.padukuhan} />
+              <Row label="Struktur Wilayah" value={ringkasan.strukturWilayah} mono />
+              <Row label="Luas Wilayah" value={ringkasan.luasWilayah} mono />
+              <Row label="Titik Pusat" value={ringkasan.landmark} />
+              <Row label="Plus Code" value={ringkasan.plusCode} mono />
+              <Row label="Akses Utama" value={ringkasan.aksesUtama} />
+              <Row label="Kode Pos" value={ringkasan.kodePos} mono />
             </dl>
           </div>
 
-          {/* Box Cap Resmi & Jam Pelayanan */}
+          {/* Box Cap Resmi & Lokasi Pelayanan */}
           <div className="p-4 bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
             <div className="space-y-1 font-mono text-xs">
               <span className="text-[#1b3d2b] font-bold uppercase block">
-                Jam Pelayanan Pamong
+                Balai Padukuhan Kangkung A
               </span>
-              <p className="text-slate-600">Senin – Jumat: 08.00 – 15.30 WIB</p>
-              <p className="text-slate-400 text-[11px]">Pelayanan Warga Kalurahan</p>
+              <p className="text-slate-600">Plus Code: 2M29+X8F</p>
+              <p className="text-slate-400 text-[11px]">
+                Jl. Nasional III (Jl. Wonosari–Semanu)
+              </p>
             </div>
             <CapStempel size={72} />
           </div>
         </div>
 
-        {/* Kolom Kanan: Daftar Sembilan Belas Padukuhan */}
+        {/* Kolom Kanan: Daftar Sembilan Belas Padukuhan (Kangkung A disorot) */}
         <div className="lg:col-span-7">
           <div className="flex items-baseline justify-between border-b-2 border-[#1b3d2b] pb-2 mb-2">
             <h3 className="font-mono text-xs uppercase tracking-wider text-[#1b3d2b] font-bold">
-              Daftar Sembilan Belas Padukuhan
+              Daftar Padukuhan di Kalurahan Ngeposari
             </h3>
             <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 font-bold">
               Luas (Ha)
@@ -70,30 +73,34 @@ export default function Pemerintahan() {
           <ol className="border border-slate-200 bg-white">
             {padukuhanList.map((p, idx) => {
               const isEven = idx % 2 === 0;
-              const isMax = p.nama.includes("Wediutah");
-              const isMin = p.nama.includes("Kulon");
+              const isKangkungA = p.nama === "Kangkung A";
               return (
                 <li
                   key={p.nomor}
                   className={`py-2 px-3 flex items-baseline justify-between border-b border-slate-100 ${
-                    isEven ? "bg-slate-50/70" : "bg-white"
+                    isKangkungA
+                      ? "bg-emerald-50/90 border-l-4 border-l-[#1b3d2b]"
+                      : isEven
+                        ? "bg-slate-50/70"
+                        : "bg-white"
                   } hover:bg-emerald-50/60 transition-colors duration-150`}
                 >
                   <div className="flex items-baseline gap-3">
                     <span className="font-mono text-xs text-slate-400 tabular w-6">
                       {p.nomor}
                     </span>
-                    <span className="text-sm sm:text-base text-slate-800 font-medium">
+                    <span
+                      className={`text-sm sm:text-base ${
+                        isKangkungA
+                          ? "text-[#1b3d2b] font-bold"
+                          : "text-slate-800 font-medium"
+                      }`}
+                    >
                       {p.nama}
                     </span>
-                    {isMax && (
-                      <span className="font-mono text-[10px] uppercase text-[#a9492a] bg-orange-100 px-1.5 py-0.5 font-bold">
-                        Terluas
-                      </span>
-                    )}
-                    {isMin && (
-                      <span className="font-mono text-[10px] uppercase text-slate-600 bg-slate-200 px-1.5 py-0.5 font-bold">
-                        Tersempit
+                    {isKangkungA && (
+                      <span className="font-mono text-[10px] uppercase text-white bg-[#1b3d2b] px-1.5 py-0.5 font-bold">
+                        Wilayah Ini
                       </span>
                     )}
                   </div>

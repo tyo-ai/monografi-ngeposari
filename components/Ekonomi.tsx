@@ -15,16 +15,15 @@ export default function Ekonomi() {
       <div className="space-y-8">
         <div className="space-y-4 max-w-3xl">
           <p className="text-base md:text-lg leading-relaxed text-slate-700">
-            Tanah karst yang kering membentuk watak kerja warga Ngeposari. Di
-            ladang, warga menanam jagung, kedelai, dan ketela saat hujan tiba.
-            Ketika kemarau panjang datang, tumpuan hidup berpindah ke bengkel
-            pahat, anyaman bambu, dan dapur olahan pangan rumahan.
+            Di Padukuhan Kangkung A, aktivitas ekonomi warga tumbuh dari
+            perpaduan lahan pertanian tadah hujan dan usaha sepanjang jalur
+            utama Jl. Nasional III (Jl. Wonosari–Semanu). Di ladang, warga
+            menanam jagung, kedelai, dan ketela saat musim hujan tiba.
           </p>
           <p className="text-base md:text-lg leading-relaxed text-slate-700">
-            Keterampilan mengolah bahan baku hidup lewat kebiasaan sehari-hari.
-            Warga membuat perlengkapan harian sekaligus ornamen pesanan luar
-            daerah. Tiga sentra utama menopang perputaran nafkah di padukuhan
-            sepanjang tahun.
+            Selain bertani, keterampilan mengolah hasil bumi, anyaman bambu
+            turun-temurun, serta perdagangan harian di koridor utama Padukuhan
+            Kangkung A menopang perputaran nafkah warga sepanjang tahun.
           </p>
         </div>
 
@@ -84,17 +83,17 @@ export default function Ekonomi() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 shadow-xs">
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#a9492a] font-bold block">
-                Sentra Pangan
+                Sektor Agraris
               </span>
               <h4 className="font-display text-lg text-slate-800 font-bold">
-                Bakpia
+                Pertanian &amp; Ladang
               </h4>
               <p className="font-mono text-xs text-slate-500">
-                Kalangbangi Lor A &amp; B
+                Padukuhan Kangkung A
               </p>
               <p className="text-sm text-slate-600 leading-relaxed pt-1">
-                Tungku rumahan memanggang bakpia sejak pagi hari untuk dijual ke
-                jaringan pasar sekitarnya.
+                Warga mengelola lahan tadah hujan seluas wilayah padukuhan untuk
+                tanaman pangan palawija, jagung, dan ketela.
               </p>
             </div>
 
@@ -103,10 +102,10 @@ export default function Ekonomi() {
                 Sentra Serat
               </span>
               <h4 className="font-display text-lg text-slate-800 font-bold">
-                Anyaman
+                Anyaman Bambu
               </h4>
               <p className="font-mono text-xs text-slate-500">
-                Bambu turun-temurun
+                Turun-temurun
               </p>
               <p className="text-sm text-slate-600 leading-relaxed pt-1">
                 Bilah bambu diraut dan dianyam rapi menjadi keranjang, tampah,
@@ -116,17 +115,17 @@ export default function Ekonomi() {
 
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 shadow-xs">
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#a9492a] font-bold block">
-                Sentra Kriya Karst
+                Koridor Niaga
               </span>
               <h4 className="font-display text-lg text-slate-800 font-bold">
-                Batu Alam
+                Usaha Jalur Utama
               </h4>
               <p className="font-mono text-xs text-slate-500">
-                Padukuhan Mojo
+                Jl. Nasional III (Wonosari–Semanu)
               </p>
               <p className="text-sm text-slate-600 leading-relaxed pt-1">
-                Warga memahat bongkahan batu alam menjadi relief dinding, ornamen
-                taman, dan hiasan bangunan.
+                Perdagangan harian, warung, dan jasa warga yang tumbuh di
+                sepanjang akses utama Padukuhan Kangkung A.
               </p>
             </div>
           </div>
