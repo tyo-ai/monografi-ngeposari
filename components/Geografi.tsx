@@ -75,6 +75,39 @@ export default function Geografi() {
           </div>
         </div>
       </div>
+
+      {/* Peta Interaktif Google Maps & Tautan Langsung */}
+      <div className="mt-8 pt-6 border-t border-slate-200 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-[#1b3d2b] font-bold">
+              Lokasi di Google Maps
+            </h3>
+            <p className="text-xs font-mono text-slate-500 mt-0.5 tabular">
+              {GEOGRAFI_DATA.landmark} · {GEOGRAFI_DATA.koordinat}
+            </p>
+          </div>
+          <a
+            href={GEOGRAFI_DATA.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1b3d2b] hover:bg-[#142e20] text-white font-mono text-xs font-semibold transition-colors shadow-xs"
+          >
+            <span>Buka di Google Maps</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div className="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+          <iframe
+            src={GEOGRAFI_DATA.mapsEmbedUrl}
+            title="Peta Lokasi Padukuhan Kangkung A di Google Maps"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-full border-0"
+          />
+        </div>
+      </div>
     </Section>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import CapStempel from "./CapStempel";
+import { PADUKUHAN_INFO } from "@/app/data";
 
 export default function InformasiWilayahPortal() {
   const router = useRouter();
@@ -36,8 +37,19 @@ export default function InformasiWilayahPortal() {
                 Pusat musyawarah warga dan koordinasi kegiatan Padukuhan Kangkung A (Plus Code: 2M29+X8F).
               </p>
             </div>
-            <div className="pt-2 border-t border-slate-200 text-xs font-mono text-emerald-800 font-semibold">
-              Akses: Jl. Nasional III
+            <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-mono">
+              <span className="text-emerald-800 font-semibold">
+                Akses: Jl. Nasional III
+              </span>
+              <a
+                href={PADUKUHAN_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="text-[#a9492a] hover:underline font-bold shrink-0"
+              >
+                Maps ↗
+              </a>
             </div>
           </div>
 

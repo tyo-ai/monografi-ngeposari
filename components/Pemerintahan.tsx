@@ -4,7 +4,7 @@ import Section from "./Section";
 import Row from "./Row";
 import CapStempel from "./CapStempel";
 import ClickablePhoto from "./ClickablePhoto";
-import { PEMERINTAHAN_DATA } from "@/app/data";
+import { PEMERINTAHAN_DATA, PADUKUHAN_INFO } from "@/app/data";
 
 export default function Pemerintahan() {
   const { ringkasan, padukuhanList } = PEMERINTAHAN_DATA;
@@ -54,6 +54,15 @@ export default function Pemerintahan() {
               <p className="text-slate-400 text-[11px]">
                 Jl. Nasional III (Jl. Wonosari–Semanu)
               </p>
+              <a
+                href={PADUKUHAN_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#a9492a] hover:underline font-semibold pt-1"
+              >
+                <span>Buka di Google Maps</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
             <CapStempel size={72} />
           </div>

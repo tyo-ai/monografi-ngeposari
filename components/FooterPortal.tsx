@@ -1,4 +1,5 @@
 import LogoNgeposari from "./LogoNgeposari";
+import { PADUKUHAN_INFO } from "@/app/data";
 
 export default function FooterPortal() {
   return (
@@ -93,8 +94,16 @@ export default function FooterPortal() {
               <p className="text-white">Padukuhan Kangkung A</p>
               <p>Kalurahan Ngeposari, Kapanewon Semanu</p>
               <p>Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55893</p>
-              <p className="text-emerald-400 pt-1 tabular">
-                Koordinat: 8°0&apos;3&quot;S 110°40&apos;6&quot;E (-8.0008, 110.6683)
+              <p className="pt-1 tabular">
+                <a
+                  href={PADUKUHAN_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-400 hover:text-emerald-300 hover:underline underline-offset-4 inline-flex items-center gap-1"
+                >
+                  <span>Koordinat: 8°0&apos;3&quot;S 110°40&apos;6&quot;E (-8.0008, 110.6683)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </p>
             </div>
           </div>
