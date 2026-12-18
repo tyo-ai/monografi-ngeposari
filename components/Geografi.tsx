@@ -76,8 +76,11 @@ export default function Geografi() {
         </div>
       </div>
 
-      {/* Peta Interaktif Google Maps & Tautan Langsung */}
-      <div className="mt-8 pt-6 border-t border-slate-200 space-y-3">
+      {/* Peta Interaktif & Tautan Langsung Google Maps */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="mt-8 pt-6 border-t border-slate-200 space-y-3"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-[#1b3d2b] font-bold">
@@ -101,9 +104,7 @@ export default function Geografi() {
         <div className="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
           <iframe
             src={GEOGRAFI_DATA.mapsEmbedUrl}
-            title="Peta Lokasi Padukuhan Kangkung A di Google Maps"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            title="Peta Lokasi Padukuhan Kangkung A"
             className="w-full h-full border-0"
           />
         </div>

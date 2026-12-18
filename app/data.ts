@@ -48,7 +48,8 @@ export const PADUKUHAN_INFO = {
   longitude: 110.6683,
   koordinat: "8°0'3\"S 110°40'6\"E (-8.0008, 110.6683)",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=-8.0008,110.6683",
-  mapsEmbedUrl: "https://maps.google.com/maps?q=-8.0008,110.6683&z=16&output=embed",
+  mapsEmbedUrl:
+    "https://www.openstreetmap.org/export/embed.html?bbox=110.6613%2C-8.0063%2C110.6753%2C-7.9953&layer=mapnik&marker=-8.0008%2C110.6683",
   luasHa: "16,75 km² (1.675 hektare)",
 };
 
@@ -65,7 +66,8 @@ export const GEOGRAFI_DATA = {
   ketinggian: "± 800 mdpl",
   koordinat: "8°0'3\"S 110°40'6\"E (-8.0008, 110.6683)",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=-8.0008,110.6683",
-  mapsEmbedUrl: "https://maps.google.com/maps?q=-8.0008,110.6683&z=16&output=embed",
+  mapsEmbedUrl:
+    "https://www.openstreetmap.org/export/embed.html?bbox=110.6613%2C-8.0063%2C110.6753%2C-7.9953&layer=mapnik&marker=-8.0008%2C110.6683",
   batas: {
     utara: "Padukuhan Ngepos (Kalurahan Ngeposari)",
     selatan: "Padukuhan Keblak (Kalurahan Ngeposari)",
