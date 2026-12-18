@@ -41,21 +41,24 @@ export default function KalenderPage() {
       {/* Header bar disamakan tinggi, padding, dan container-nya dengan halaman utama */}
       <header className="w-full bg-[#1b3d2b] text-white">
         <div className="bg-[#142e20] min-h-14 flex items-center text-xs py-2 px-4 border-b border-white/10">
-          <div className="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 font-mono">
+          <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-3 font-mono">
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-400/40 bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-400/40 bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white text-xs font-medium transition-colors cursor-pointer shrink-0"
             >
               <span aria-hidden="true">←</span>
               <span>Kembali</span>
             </button>
 
-            <div className="flex items-center gap-2.5 text-emerald-200">
-              <LogoNgeposari size={24} className="shrink-0" />
-              <span>Padukuhan Kangkung A</span>
-              <span>·</span>
-              <span>Kalurahan Ngeposari</span>
+            <div className="flex items-center gap-2.5 text-emerald-200 ml-auto min-w-0">
+              <span className="hidden sm:inline truncate">
+                Padukuhan Kangkung A · Kalurahan Ngeposari
+              </span>
+              <span className="sm:hidden truncate text-[11px]">
+                Kangkung A · Ngeposari
+              </span>
+              <LogoNgeposari size={28} className="shrink-0" />
             </div>
           </div>
         </div>

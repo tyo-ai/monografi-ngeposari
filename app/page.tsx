@@ -15,23 +15,53 @@ import Wisata from "@/components/Wisata";
 import InformasiWilayahPortal from "@/components/InformasiWilayahPortal";
 import FooterPortal from "@/components/FooterPortal";
 
+// Simpan preferensi sidebar di client selama sesi navigasi agar saat kembali dari /kalender tidak berubah/keluar mendadak
+let savedDesktopSidebarOpen: boolean | null = null;
+
 export default function Home() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      if (window.innerWidth < 1024) return false;
+      return savedDesktopSidebarOpen ?? true;
+    }
+    return false;
+  });
+  const [sidebarTransitionReady, setSidebarTransitionReady] = useState(false);
   const [returningFromNav] = useState(() => hasSplashBeenSeen());
   const [pageReady, setPageReady] = useState(() => !hasSplashBeenSeen());
 
-  // On mobile/tablet, start collapsed so content isn't covered
   useEffect(() => {
     if (window.innerWidth < 1024) {
       setIsSidebarOpen(false);
+    } else {
+      setIsSidebarOpen(savedDesktopSidebarOpen ?? true);
     }
-    if (returningFromNav) {
-      const raf = window.requestAnimationFrame(() => {
+
+    const raf = window.requestAnimationFrame(() => {
+      setSidebarTransitionReady(true);
+      if (returningFromNav) {
         setPageReady(true);
-      });
-      return () => window.cancelAnimationFrame(raf);
-    }
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [returningFromNav]);
+
+  const handleToggleSidebar = () => {
+    setIsSidebarOpen((prev) => {
+      const next = !prev;
+      if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+        savedDesktopSidebarOpen = next;
+      }
+      return next;
+    });
+  };
+
+  const handleCloseSidebar = () => {
+    setIsSidebarOpen(false);
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      savedDesktopSidebarOpen = false;
+    }
+  };
 
   return (
     <LightboxProvider>
@@ -50,14 +80,17 @@ export default function Home() {
         {/* Sidebar Navigasi Kiri dengan Tombol Garis 3 */}
         <NavbarPortal
           isOpen={isSidebarOpen}
-          onToggle={() => setIsSidebarOpen((prev) => !prev)}
-          onClose={() => setIsSidebarOpen(false)}
+          onToggle={handleToggleSidebar}
+          onClose={handleCloseSidebar}
+          animateTransition={sidebarTransitionReady}
         />
 
         {/* Konten Halaman Utama (Bergeser rapi saat sidebar dibuka/ditutup di desktop) */}
         <div
           style={{
-            transition: "padding-left 300ms cubic-bezier(0.4, 0, 0.2, 1)",
+            transition: sidebarTransitionReady
+              ? "padding-left 300ms cubic-bezier(0.4, 0, 0.2, 1)"
+              : "none",
           }}
           className={`flex-1 min-w-0 flex flex-col ${
             isSidebarOpen ? "lg:pl-64" : "lg:pl-0"

@@ -19,6 +19,7 @@ interface NavbarPortalProps {
   isOpen: boolean;
   onToggle: () => void;
   onClose: () => void;
+  animateTransition?: boolean;
 }
 
 function HamburgerIcon() {
@@ -45,6 +46,7 @@ export default function NavbarPortal({
   isOpen,
   onToggle,
   onClose,
+  animateTransition = true,
 }: NavbarPortalProps) {
   const router = useRouter();
   const [activeSection, setActiveSection] = useState<string>("top");
@@ -156,7 +158,9 @@ export default function NavbarPortal({
         title={isOpen ? "Tutup Menu (Geser ke Kiri)" : "Buka Menu (Geser ke Kanan)"}
         style={{
           left: isOpen ? "204px" : "12px",
-          transition: "left 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease",
+          transition: animateTransition
+            ? "left 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease"
+            : "none",
         }}
         className="fixed top-2 z-[100] flex items-center justify-center w-10 h-10 rounded-xl bg-[#143121]/95 hover:bg-[#1b3d2b] text-white border border-emerald-400/50 shadow-lg backdrop-blur-md cursor-pointer active:scale-95"
       >
@@ -179,7 +183,9 @@ export default function NavbarPortal({
         aria-label="Navigasi Monografi"
         style={{
           transform: isOpen ? "translateX(0%)" : "translateX(-100%)",
-          transition: "transform 300ms cubic-bezier(0.4, 0, 0.2, 1)",
+          transition: animateTransition
+            ? "transform 300ms cubic-bezier(0.4, 0, 0.2, 1)"
+            : "none",
         }}
         className="fixed top-0 left-0 z-[90] h-screen w-64 bg-[#143121] text-white border-r border-emerald-900/70 shadow-2xl flex flex-col justify-between"
       >
