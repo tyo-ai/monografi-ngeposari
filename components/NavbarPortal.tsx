@@ -115,9 +115,6 @@ export default function NavbarPortal({
       setActiveSection(href);
       setTimeout(() => {
         router.push(href);
-        if (window.innerWidth < 1024) {
-          onClose();
-        }
       }, 180);
       return;
     }
@@ -141,11 +138,6 @@ export default function NavbarPortal({
         window.scrollTo({ top: targetTop, behavior: "smooth" });
       }
     }
-
-    // Auto-close sidebar on mobile/tablet after clicking a link
-    if (window.innerWidth < 1024) {
-      onClose();
-    }
   };
 
   return (
@@ -168,15 +160,6 @@ export default function NavbarPortal({
           <HamburgerIcon />
         </span>
       </button>
-
-      {/* Backdrop gelap untuk layar kecil saat Sidebar terbuka */}
-      {isOpen && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 z-[80] bg-black/50 backdrop-blur-[1px] lg:hidden transition-opacity duration-300"
-          aria-hidden="true"
-        />
-      )}
 
       {/* Sidebar Navigasi Kiri */}
       <aside
