@@ -26,9 +26,18 @@ interface JavaneseCalendarElement extends HTMLElement {
   details: CalendarDetail;
 }
 
+function getTodayISO(): string {
+  const now = new Date();
+  const y = String(now.getFullYear()).padStart(4, "0");
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export default function KalenderJawa() {
   const calendarRef = useRef<JavaneseCalendarElement | null>(null);
   const [selectedInfo, setSelectedInfo] = useState<CalendarDetail | null>(null);
+  const lastTodayRef = useRef<string>("");
 
   useEffect(() => {
     let active = true;
@@ -62,16 +71,31 @@ export default function KalenderJawa() {
     if (typeof customElements !== "undefined") {
       customElements.whenDefined("javanese-calendar").then(() => {
         if (!active) return;
-        if (!el.getAttribute("value")) {
-          el.setAttribute("value", "2026-12-17");
-        }
+        const today = getTodayISO();
+        lastTodayRef.current = today;
+        el.value = today;
         el.open = true;
         syncFromElement();
       });
     }
 
+    // Cek pergantian hari secara real-time (misal jika halaman terbuka melewati tengah malam)
+    const midnightCheck = window.setInterval(() => {
+      const currentToday = getTodayISO();
+      if (lastTodayRef.current && currentToday !== lastTodayRef.current) {
+        const wasOnPreviousToday = el.value === lastTodayRef.current;
+        lastTodayRef.current = currentToday;
+        if (wasOnPreviousToday) {
+          el.value = currentToday;
+          el.open = true;
+          syncFromElement();
+        }
+      }
+    }, 30000);
+
     return () => {
       active = false;
+      window.clearInterval(midnightCheck);
       el.removeEventListener("date-change", handleDateChange);
     };
   }, []);
@@ -89,7 +113,6 @@ export default function KalenderJawa() {
           {React.createElement("javanese-calendar", {
             ref: calendarRef,
             id: "kalender-jawa-widget",
-            value: "2026-12-17",
             open: true,
             style: {
               width: "100%",
@@ -110,7 +133,7 @@ export default function KalenderJawa() {
               <h3 className="font-display text-lg font-bold text-slate-800 mt-0.5">
                 {selectedInfo
                   ? `${selectedInfo.weton} · ${selectedInfo.javanese.label ?? ""}`
-                  : "Kamis Legi · 7 Rejeb 1960"}
+                  : "Memuat tanggal hari ini..."}
               </h3>
             </div>
 

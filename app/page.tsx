@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { LightboxProvider } from "@/components/LightboxContext";
+import SplashScreen, { hasSplashBeenSeen } from "@/components/SplashScreen";
 import HeaderPortal from "@/components/HeaderPortal";
 import NavbarPortal from "@/components/NavbarPortal";
 import StatCardsPortal from "@/components/StatCardsPortal";
@@ -16,17 +17,36 @@ import FooterPortal from "@/components/FooterPortal";
 
 export default function Home() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [returningFromNav] = useState(() => hasSplashBeenSeen());
+  const [pageReady, setPageReady] = useState(() => !hasSplashBeenSeen());
 
   // On mobile/tablet, start collapsed so content isn't covered
   useEffect(() => {
     if (window.innerWidth < 1024) {
       setIsSidebarOpen(false);
     }
-  }, []);
+    if (returningFromNav) {
+      const raf = window.requestAnimationFrame(() => {
+        setPageReady(true);
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+  }, [returningFromNav]);
 
   return (
     <LightboxProvider>
-      <div id="top" className="min-h-screen bg-slate-100 text-slate-800 flex font-sans">
+      <SplashScreen />
+      <div
+        id="top"
+        style={
+          returningFromNav
+            ? { transition: "opacity 280ms cubic-bezier(0.22, 1, 0.36, 1)" }
+            : undefined
+        }
+        className={`min-h-screen bg-slate-100 text-slate-800 flex font-sans ${
+          pageReady ? "opacity-100" : "opacity-0"
+        }`}
+      >
         {/* Sidebar Navigasi Kiri dengan Tombol Garis 3 */}
         <NavbarPortal
           isOpen={isSidebarOpen}

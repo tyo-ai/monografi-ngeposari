@@ -1,23 +1,55 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import KalenderJawa from "@/components/KalenderJawa";
 import LogoNgeposari from "@/components/LogoNgeposari";
+import { markSplashSeen } from "@/components/SplashScreen";
 
 export default function KalenderPage() {
+  const router = useRouter();
+  const [isVisible, setIsVisible] = useState(false);
+  const [isLeaving, setIsLeaving] = useState(false);
+
+  useEffect(() => {
+    markSplashSeen();
+    const timer = window.requestAnimationFrame(() => {
+      setIsVisible(true);
+    });
+    return () => window.cancelAnimationFrame(timer);
+  }, []);
+
+  const handleBack = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (isLeaving) return;
+    markSplashSeen();
+    setIsLeaving(true);
+    window.setTimeout(() => {
+      router.push("/");
+    }, 220);
+  };
+
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans">
+    <div
+      style={{
+        transition: "opacity 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className={`min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans ${
+        isVisible && !isLeaving ? "opacity-100" : "opacity-0"
+      }`}
+    >
       {/* Header bar disamakan tinggi, padding, dan container-nya dengan halaman utama */}
       <header className="w-full bg-[#1b3d2b] text-white">
         <div className="bg-[#142e20] min-h-14 flex items-center text-xs py-2 px-4 border-b border-white/10">
           <div className="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 font-mono">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-400/40 bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white text-xs font-medium transition-colors"
+            <button
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-400/40 bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white text-xs font-medium transition-colors cursor-pointer"
             >
               <span aria-hidden="true">←</span>
               <span>Kembali</span>
-            </Link>
+            </button>
 
             <div className="flex items-center gap-2.5 text-emerald-200">
               <LogoNgeposari size={24} className="shrink-0" />

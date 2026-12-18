@@ -42,14 +42,11 @@ export default function HeaderPortal({
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-emerald-950/80 to-black/85" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-block p-2 bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl shadow-lg">
-            <LogoNgeposari size={76} />
+          <div className="inline-block">
+            <LogoNgeposari size={84} />
           </div>
 
           <div>
-            <span className="text-xs md:text-sm font-mono tracking-widest text-emerald-300 uppercase block mb-1">
-              Monografi Wilayah · Kalurahan Ngeposari
-            </span>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-sm">
               Padukuhan Kangkung A
             </h1>
